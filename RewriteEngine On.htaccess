@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# 1. localhost/my_project/admin ලෙස ගැසූ විට admin_dashboard.php වෙත යොමු කරයි
+RewriteRule ^admin$ admin_dashboard.php [L]
+
+# 2. localhost/my_project/messages ලෙස ගැසූ විට my_project4.php (Contact page) වෙත යොමු කරයි
+RewriteRule ^messages$ my_project4.php [L]
+
+# 3. .php extension එක නැතුව file එකේ නම පමණක් පාවිච්චි කිරීමට (උදා: /shop)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

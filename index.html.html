@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> H.S Online Book Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <script>
+        function toggleMenu(event) {
+            var menu = document.getElementById("side-menu");
+            menu.classList.toggle("show-menu");
+            event.stopPropagation();
+        }
+
+        function toggleSubMenu(event) {
+            var subMenu = document.getElementById("book-items");
+            var arrow = document.getElementById("arrow-icon");
+            subMenu.classList.toggle("show-submenu");
+            arrow.classList.toggle("rotate-arrow");
+            event.stopPropagation();
+        }
+
+        window.onclick = function (event) {
+            var menu = document.getElementById("side-menu");
+            if (menu && menu.classList.contains('show-menu')) {
+                menu.classList.remove('show-menu');
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <video autoplay muted loop playsinline id="bgVideo">
+        <source src="bg_video.mp4" type="video/mp4">
+    </video>
+
+    <br><br>
+    <h1 style="text-align: center;">WELCOME TO ONLINE BOOK SHOP</h1>
+
+    <div class="menu-container" onclick="toggleMenu(event)" style="cursor: pointer;">
+        <div class="hamburger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <nav id="side-menu" class="side-menu">
+        <ul>
+            <li><a href="index.html.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="my_project2.php"><i class="fas fa-info-circle"></i> About Us</a></li>
+
+            <li class="has-submenu">
+                <a href="javascript:void(0)" onclick="toggleSubMenu(event)">
+                    <i class="fas fa-book"></i> Books <span id="arrow-icon" class="arrow">▼</span>
+                </a>
+                <ul id="book-items" class="submenu">
+                    <li><a href="my_project3.php">Novel Books</a></li>
+                    <li><a href="my_project3.php">Educational</a></li>
+                    <li><a href="my_project3.php">Short Stories</a></li>
+                </ul>
+            </li>
+
+            <li><a href="my_project4.php"><i class="fas fa-phone"></i> Contact</a></li>
+            <li><a href="my_messages.php"><i class="fas fa-envelope"></i> My Messages</a></li>
+
+
+        </ul>
+    </nav>
+
+    <br>
+
+    <div class="SS">
+        <div class="R1">
+            <a href="my_project2.php">
+                <img src="web.png" alt="Click to see books" class="R1-img-clickable">
+            </a>
+        </div>
+
+        <div class="R1">
+            <a href="my_project3.php">
+                <img src="web2.png" class="A3-img-clickable" alt="Our Collection">
+            </a>
+        </div>
+    </div>
+
+    <article class="B3">
+        <h2>The Importance of Books</h2>
+        <p class="A2">
+            Books are a powerhouse of knowledge and a primary source of inspiration.
+            They play a crucial role in shaping a person’s character and widening
+            their perspective on life. Reading books helps to improve <b>vocabulary</b>,
+            <b>critical thinking</b>, and <b>concentration</b>. Moreover, books act
+            as a bridge between the past and the present, allowing us to learn from
+            the experiences of great leaders and thinkers. Whether it is fiction that
+            sparks our imagination or non-fiction that provides factual insights,
+            books are essential for intellectual growth and emotional well-being.
+        </p>
+    </article>
+
+    <footer
+        style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(0,0,0,0.05); border-top: 1px solid #ddd;">
+        <p>&copy; 2026 Online Book Shop. All Rights Reserved.</p>
+        <p>Location: No 45, Galle Road, Colombo 03</p>
+        <a href="admin_login.php" style="color: #999; text-decoration: none; font-size: 11px;">System Admin Login</a>
+    </footer>
+
+</body>
+
+</html>

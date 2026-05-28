@@ -1,0 +1,8 @@
+RewriteEngine On
+
+RewriteRule ^admin$ admin_login.php [L]
+RewriteRule ^messages$ my_project4.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
